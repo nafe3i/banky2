@@ -32,44 +32,46 @@ if (isset($_POST['submit'])) {
 ?>
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>Modifier Compte</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
+    <div class="layout">
+        <?php include "../includes/sidebar.php"; ?>
 
-<?php include "../includes/sidebar.php"; ?>
+        <main class="contentdas">
 
-<div class="content">
+            <h1>Modifier un compte</h1>
 
-    <h1>Modifier un compte</h1>
+            <form method="POST">
 
-    <form method="POST">
+                <label>Client :</label>
+                <select name="client_id" required>
+                    <?php while ($c = mysqli_fetch_assoc($clients)): ?>
+                        <option value="<?= $c['id'] ?>" <?= $c['id'] == $acc['client_id'] ? 'selected' : '' ?>>
+                            <?= $c['full_name'] ?>
+                        </option>
+                    <?php endwhile; ?>
+                </select>
 
-        <label>Client :</label>
-        <select name="client_id" required>
-            <?php while ($c = mysqli_fetch_assoc($clients)) : ?>
-                <option value="<?= $c['id'] ?>" 
-                    <?= $c['id'] == $acc['client_id'] ? 'selected' : '' ?>>
-                    <?= $c['full_name'] ?>
-                </option>
-            <?php endwhile; ?>
-        </select>
+                <label>Type :</label>
+                <select name="type">
+                    <option value="Courant" <?= $acc['type'] == 'Courant' ? 'selected' : '' ?>>Courant</option>
+                    <option value="Épargne" <?= $acc['type'] == 'Épargne' ? 'selected' : '' ?>>Épargne</option>
+                </select>
 
-        <label>Type :</label>
-        <select name="type">
-            <option value="Courant" <?= $acc['type'] == 'Courant' ? 'selected' : '' ?>>Courant</option>
-            <option value="Épargne" <?= $acc['type'] == 'Épargne' ? 'selected' : '' ?>>Épargne</option>
-        </select>
+                <label>Solde :</label>
+                <input type="number" name="balance" value="<?= $acc['balance'] ?>" required>
 
-        <label>Solde :</label>
-        <input type="number" name="balance" value="<?= $acc['balance'] ?>" required>
+                <button type="submit" name="submit" class="btn">Modifier</button>
+            </form>
 
-        <button type="submit" name="submit" class="btn">Modifier</button>
-    </form>
-
-</div>
-
+        </main>
+    </div>
 </body>
+
 </html>

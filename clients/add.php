@@ -35,41 +35,45 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 ?>
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Ajouter un Client</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
+    <div class="layout">
+        <?php include "../includes/sidebar.php"; ?>
 
-<?php include "../includes/sidebar.php"; ?>
+        <main class="contentdas">
+            <h1>Ajouter un Client</h1>
 
-<div class="content">
-    <h1>Ajouter un Client</h1>
+            <a href="clients.php" class="btn">⬅ Retour</a>
 
-    <a href="clients.php" class="btn">⬅ Retour</a>
+            <?php if ($error): ?>
+                <p class="error"><?= $error ?></p>
+            <?php endif; ?>
 
-    <?php if ($error): ?>
-        <p class="error"><?= $error ?></p>
-    <?php endif; ?>
+            <?php if ($success): ?>
+                <p class="success"><?= $success ?></p>
+            <?php endif; ?>
 
-    <?php if ($success): ?>
-        <p class="success"><?= $success ?></p>
-    <?php endif; ?>
+            <form action="" method="POST" class="form-box">
+                <label>Nom complet :</label>
+                <input type="text" name="full_name" placeholder="Nom complet">
 
-    <form action="" method="POST" class="form-box">
-        <label>Nom complet :</label>
-        <input type="text" name="full_name" placeholder="Nom complet">
+                <label>Email :</label>
+                <input type="email" name="email" placeholder="Email">
 
-        <label>Email :</label>
-        <input type="email" name="email" placeholder="Email">
+                <label>CIN :</label>
+                <input type="text" name="cin" placeholder="CIN">
 
-        <label>CIN :</label>
-        <input type="text" name="cin" placeholder="CIN">
-
-        <button type="submit">Ajouter</button>
-    </form>
-</div>
+                <button type="submit">Ajouter</button>
+            </form>
+        </main>
+    </div>
 
 </body>
+
 </html>

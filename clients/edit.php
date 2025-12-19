@@ -44,31 +44,34 @@ if (isset($_POST['update'])) {
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Modifier Client</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
+    <div class="layout">
+        <?php include "../includes/sidebar.php"; ?>
 
-<?php include "../includes/sidebar.php"; ?>
+        <main class="contentdas">
+            <h1>Modifier Client</h1>
 
-<div class="content">
-    <h1>Modifier Client</h1>
+            <form method="POST">
+                <label>Nom Complet</label>
+                <input type="text" name="full_name" value="<?= $client['full_name'] ?>" required>
 
-    <form method="POST">
-        <label>Nom Complet</label>
-        <input type="text" name="full_name" value="<?= $client['full_name'] ?>" required>
+                <label>Email</label>
+                <input type="email" name="email" value="<?= $client['email'] ?>" required>
 
-        <label>Email</label>
-        <input type="email" name="email" value="<?= $client['email'] ?>" required>
+                <label>CIN</label>
+                <input type="text" name="cin" value="<?= $client['cin'] ?>" required>
 
-        <label>CIN</label>
-        <input type="text" name="cin" value="<?= $client['cin'] ?>" required>
-
-        <button type="submit" name="update" class="btn">Mettre à jour</button>
-    </form>
-</div>
-
+                <button type="submit" name="update" class="btn">Mettre à jour</button>
+            </form>
+        </main>
+    </div>
 </body>
+
 </html>

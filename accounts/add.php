@@ -33,47 +33,50 @@ if (isset($_POST['add'])) {
 ?>
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Ajouter un compte</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
+    <div class="layout">
+        <?php include "../includes/sidebar.php"; ?>
 
-<?php include "../includes/sidebar.php"; ?>
+        <main class="contentdas">
 
-<div class="content">
+            <h1>Ajouter un compte</h1>
 
-    <h1>Ajouter un compte</h1>
+            <form action="" method="POST" class="form-box">
 
-    <form action="" method="POST" class="form-box">
+                <label>Client</label>
+                <select name="client_id" required>
+                    <option value="">-- Sélectionner --</option>
+                    <?php while ($cl = mysqli_fetch_assoc($clients)): ?>
+                        <option value="<?= $cl['id'] ?>"><?= $cl['full_name'] ?></option>
+                    <?php endwhile; ?>
+                </select>
 
-        <label>Client</label>
-        <select name="client_id" required>
-            <option value="">-- Sélectionner --</option>
-            <?php while ($cl = mysqli_fetch_assoc($clients)) : ?>
-                <option value="<?= $cl['id'] ?>"><?= $cl['full_name'] ?></option>
-            <?php endwhile; ?>
-        </select>
+                <label>Type</label>
+                <select name="type" required>
+                    <option value="courant">Courant</option>
+                    <option value="epargne">Épargne</option>
+                </select>
 
-        <label>Type</label>
-        <select name="type" required>
-            <option value="courant">Courant</option>
-            <option value="epargne">Épargne</option>
-        </select>
+                <label>Statut</label>
+                <select name="status" required>
+                    <option value="actif">Actif</option>
+                    <option value="suspendu">Suspendu</option>
+                    <option value="ferme">Fermé</option>
+                </select>
 
-        <label>Statut</label>
-        <select name="status" required>
-            <option value="actif">Actif</option>
-            <option value="suspendu">Suspendu</option>
-            <option value="ferme">Fermé</option>
-        </select>
+                <button type="submit" name="add" class="btn">Enregistrer</button>
 
-        <button type="submit" name="add" class="btn">Enregistrer</button>
+            </form>
 
-    </form>
-
-</div>
-
+        </main>
+    </div>
 </body>
+
 </html>

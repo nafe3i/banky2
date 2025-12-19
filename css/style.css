@@ -274,8 +274,9 @@ table a {
     border-radius: 7px;
     font-size: 16px;
     cursor: pointer;
-}
+    text-align : center;
+}  
 
 .btn:hover {
-    background: #0d6cd3;
+    background: #0d6cd3;    
 }

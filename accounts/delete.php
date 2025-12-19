@@ -13,3 +13,5 @@ mysqli_query($connect, "DELETE FROM accounts WHERE id = $id");
 
 header("Location: list_accounts.php");
 exit();
+
+?>
